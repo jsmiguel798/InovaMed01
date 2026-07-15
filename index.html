@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InovaMed — Tecnologia em Saúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F1FAF8;
+    --bg-panel: #E1F4EF;
+    --ink: #0B2320;
+    --ink-soft: #4E6D68;
+    --teal-deep: #0A4A44;
+    --teal: #14907F;
+    --turquoise: #1FC2AC;
+    --mint: #BFEFE3;
+    --white: #FFFFFF;
+    --line: #C7E7DE;
+    --radius: 20px;
+    --maxw: 1080px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter', sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; line-height:1.08; margin:0; color:var(--teal-deep); }
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; font-size:.72rem; color:var(--teal);
+  }
+  p{ margin:0; }
+  a{ color:inherit; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+  @media (max-width:720px){ .wrap{ padding:0 18px; } }
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--teal-deep); outline-offset:3px; border-radius:6px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,250,248,0.9); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:var(--maxw); margin:0 auto; }
+  .logo{ display:flex; align-items:center; gap:9px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.02rem; color:var(--teal-deep); text-decoration:none; }
+  .logo svg{ width:26px; height:26px; }
+  .nav-links{ display:flex; gap:26px; list-style:none; margin:0; padding:0; font-family:'Space Grotesk', sans-serif; font-size:.88rem; font-weight:500; }
+  .nav-links a{ text-decoration:none; color:var(--ink-soft); }
+  .nav-links a:hover{ color:var(--teal-deep); }
+  .nav-cta{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:.86rem;
+    background:var(--teal-deep); color:#fff; padding:10px 18px; border-radius:100px; text-decoration:none;
+    transition:background .2s, transform .2s;
+  }
+  .nav-cta:hover{ background:var(--turquoise); transform:translateY(-1px); }
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:60px 0 30px; overflow:hidden; }
+  .hero-inner{ text-align:center; max-width:640px; margin:0 auto 34px; }
+  .hero h1{ font-size:clamp(2rem, 4.6vw, 3rem); letter-spacing:-.01em; }
+  .hero h1 em{ font-style:italic; color:var(--turquoise); }
+  .hero p.lead{ font-size:1.04rem; color:var(--ink-soft); margin-top:16px; }
+
+  .pulse-wrap{ max-width:520px; margin:26px auto 0; }
+  .pulse-line{ width:100%; height:auto; display:block; }
+  .pulse-path{ stroke-dasharray:900; stroke-dashoffset:900; animation:draw 2.2s ease-out forwards; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .signal-bar{ transform-origin:bottom; animation:rise 1.4s ease-out forwards; opacity:0; }
+  @keyframes rise{ 0%{ transform:scaleY(0); opacity:0; } 100%{ transform:scaleY(1); opacity:1; } }
+
+  /* ---------- booking widget ---------- */
+  .booker{
+    max-width:640px; margin:0 auto; background:var(--white); border-radius:24px;
+    border:1px solid var(--line); box-shadow:0 40px 80px -40px rgba(10,74,68,0.35);
+    overflow:hidden;
+  }
+  .booker-head{ padding:26px 30px 0; }
+  .steps{ display:flex; gap:8px; margin-bottom:18px; }
+  .step-dot{
+    flex:1; height:4px; border-radius:4px; background:var(--line); transition:background .3s;
+  }
+  .step-dot.active, .step-dot.done{ background:var(--turquoise); }
+  .step-label{ font-family:'Space Grotesk',sans-serif; font-size:.78rem; color:var(--ink-soft); font-weight:600; margin-bottom:2px; }
+  .booker-body{ padding:8px 30px 30px; min-height:290px; }
+  .booker-title{ font-family:'Fraunces',serif; font-size:1.35rem; color:var(--teal-deep); font-weight:600; margin-bottom:18px; }
+
+  .option-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:480px){ .option-grid{ grid-template-columns:1fr; } }
+  .option-card{
+    text-align:left; border:1.5px solid var(--line); background:var(--bg);
+    border-radius:14px; padding:14px 16px; cursor:pointer; font-family:'Inter',sans-serif;
+    transition:border-color .2s, background .2s;
+  }
+  .option-card:hover{ border-color:var(--turquoise); }
+  .option-card.selected{ border-color:var(--teal-deep); background:var(--mint); }
+  .option-card b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:.92rem; color:var(--teal-deep); font-weight:600; }
+  .option-card span{ display:block; font-size:.8rem; color:var(--ink-soft); margin-top:3px; }
+
+  .slot-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+  @media (max-width:480px){ .slot-grid{ grid-template-columns:repeat(2,1fr); } }
+  .slot-btn{
+    border:1.5px solid var(--line); background:var(--bg); border-radius:11px; padding:11px 6px;
+    font-family:'Space Grotesk',sans-serif; font-size:.82rem; font-weight:600; color:var(--teal-deep); cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .slot-btn:hover{ border-color:var(--turquoise); }
+  .slot-btn.selected{ border-color:var(--teal-deep); background:var(--mint); }
+
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-family:'Space Grotesk',sans-serif; font-size:.76rem; font-weight:600; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em; }
+  .field input{ width:100%; padding:12px 13px; border-radius:10px; border:1.5px solid var(--line); background:var(--bg); font-family:'Inter',sans-serif; font-size:.94rem; color:var(--ink); }
+
+  .summary-box{ background:var(--bg-panel); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+  .summary-row{ display:flex; justify-content:space-between; font-size:.88rem; padding:5px 0; }
+  .summary-row b{ font-family:'Space Grotesk',sans-serif; color:var(--teal-deep); }
+  .summary-row span{ color:var(--ink-soft); }
+
+  .booker-actions{ display:flex; justify-content:space-between; align-items:center; margin-top:20px; gap:10px; }
+  .btn-back{ background:none; border:none; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:.88rem; color:var(--ink-soft); cursor:pointer; padding:8px; }
+  .btn-back:hover{ color:var(--teal-deep); }
+  .btn-next{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:.92rem; background:var(--teal-deep); color:#fff;
+    border:none; padding:13px 24px; border-radius:100px; cursor:pointer; transition:background .2s;
+  }
+  .btn-next:hover{ background:var(--turquoise); }
+  .btn-next:disabled{ background:var(--line); color:var(--ink-soft); cursor:not-allowed; }
+
+  .confirm-screen{ text-align:center; padding:10px 0 4px; }
+  .confirm-check{
+    width:56px; height:56px; border-radius:50%; background:var(--mint); display:flex; align-items:center; justify-content:center;
+    margin:0 auto 16px;
+  }
+  .confirm-check svg{ width:26px; height:26px; stroke:var(--teal-deep); }
+  .confirm-screen h3{ font-family:'Fraunces',serif; font-size:1.3rem; color:var(--teal-deep); }
+  .confirm-screen p{ color:var(--ink-soft); font-size:.92rem; margin-top:8px; }
+  .btn-restart{
+    margin-top:20px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:.86rem;
+    background:none; border:1.5px solid var(--line); padding:11px 22px; border-radius:100px; cursor:pointer; color:var(--teal-deep);
+  }
+  .btn-restart:hover{ border-color:var(--turquoise); }
+
+  /* ---------- minhas consultas ---------- */
+  .consultas{ padding:64px 0 20px; }
+  .sec-head{ text-align:center; max-width:480px; margin:0 auto 30px; }
+  .sec-head p{ color:var(--ink-soft); font-size:.95rem; margin-top:10px; }
+  .apt-list{ max-width:640px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .apt-empty{
+    text-align:center; padding:34px 20px; border:1.5px dashed var(--line); border-radius:16px; color:var(--ink-soft); font-size:.92rem;
+  }
+  .apt-card{
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .apt-info{ display:flex; flex-direction:column; gap:6px; }
+  .apt-badge{
+    align-self:flex-start; font-family:'Space Grotesk',sans-serif; font-size:.72rem; font-weight:600;
+    background:var(--mint); color:var(--teal-deep); padding:4px 10px; border-radius:100px; letter-spacing:.02em;
+  }
+  .apt-info b{ font-family:'Fraunces',serif; font-size:1.05rem; color:var(--teal-deep); font-weight:600; }
+  .apt-info span{ font-size:.85rem; color:var(--ink-soft); }
+  .apt-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .apt-btn{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:.82rem; border-radius:100px; padding:9px 16px;
+    cursor:pointer; border:1.5px solid var(--line); background:var(--bg); color:var(--teal-deep); transition:border-color .2s, background .2s;
+  }
+  .apt-btn:hover{ border-color:var(--turquoise); }
+  .apt-btn.danger{ color:#B4472F; }
+  .apt-btn.danger:hover{ border-color:#B4472F; }
+  .apt-btn.solid{ background:var(--teal-deep); color:#fff; border-color:var(--teal-deep); }
+  .apt-btn.solid:hover{ background:var(--turquoise); border-color:var(--turquoise); }
+  .apt-confirm{ font-size:.88rem; color:var(--ink-soft); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .edit-banner{
+    display:flex; justify-content:space-between; align-items:center; background:var(--mint);
+    border-radius:12px; padding:10px 16px; margin-bottom:16px; font-family:'Space Grotesk',sans-serif; font-size:.82rem; color:var(--teal-deep); font-weight:600;
+  }
+  .edit-banner button{ background:none; border:none; text-decoration:underline; cursor:pointer; font:inherit; color:var(--teal-deep); }
+
+  /* ---------- specialties strip ---------- */
+  .strip{ padding:64px 0 40px; }
+  .strip-head{ text-align:center; max-width:480px; margin:0 auto 30px; }
+  .strip-head p{ color:var(--ink-soft); font-size:.95rem; margin-top:10px; }
+  .strip-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .strip-chip{
+    display:flex; align-items:center; gap:8px; background:var(--white); border:1px solid var(--line);
+    border-radius:100px; padding:10px 18px; font-family:'Space Grotesk',sans-serif; font-size:.85rem; font-weight:600; color:var(--teal-deep);
+  }
+  .strip-chip svg{ width:16px; height:16px; stroke:var(--turquoise); }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid var(--line); padding:40px 0; margin-top:20px; }
+  .foot-grid{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; }
+  .foot-grid .logo{ margin-bottom:8px; }
+  footer .col p{ font-size:.85rem; color:var(--ink-soft); }
+  .social-row{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .social-pill{ font-family:'Space Grotesk',sans-serif; font-size:.78rem; font-weight:600; border:1px solid var(--line); padding:7px 14px; border-radius:100px; text-decoration:none; color:var(--teal-deep); }
+  .social-pill:hover{ background:var(--white); }
+  .copyright{ font-size:.78rem; color:var(--ink-soft); font-family:'Space Grotesk',sans-serif; margin-top:22px; text-align:center; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="15" r="14" stroke="#14907F" stroke-width="1.6"/>
+        <path d="M6 15h4l2-6 3 12 2-9 1.5 3H24" stroke="#1FC2AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      InovaMed
+    </a>
+    <ul class="nav-links">
+      <li><a href="#agendar">Agendar</a></li>
+      <li><a href="#minhas-consultas" id="navConsultas">Minhas consultas</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#agendar" class="nav-cta">Agendar consulta</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">InovaMed · Tecnologia em Saúde</span>
+        <h1 style="margin-top:12px;">Marque sua consulta <em>em poucos toques.</em></h1>
+        <p class="lead">Escolha a especialidade, o profissional e o horário — presencial ou por telemedicina.</p>
+        <div class="pulse-wrap" aria-hidden="true">
+          <svg class="pulse-line" viewBox="0 0 520 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="pulse-path" d="M0 35 H60 L78 14 L96 56 L114 35 H170" stroke="#14907F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line class="signal-bar" x1="360" y1="55" x2="360" y2="42" stroke="#1FC2AC" stroke-width="6" stroke-linecap="round" style="animation-delay:1.9s"/>
+            <line class="signal-bar" x1="390" y1="55" x2="390" y2="32" stroke="#1FC2AC" stroke-width="6" stroke-linecap="round" style="animation-delay:2.1s"/>
+            <line class="signal-bar" x1="420" y1="55" x2="420" y2="20" stroke="#1FC2AC" stroke-width="6" stroke-linecap="round" style="animation-delay:2.3s"/>
+            <line class="signal-bar" x1="450" y1="55" x2="450" y2="10" stroke="#1FC2AC" stroke-width="6" stroke-linecap="round" style="animation-delay:2.5s"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="booker" id="agendar">
+        <div class="booker-head">
+          <div class="steps">
+            <div class="step-dot" data-dot="1"></div>
+            <div class="step-dot" data-dot="2"></div>
+            <div class="step-dot" data-dot="3"></div>
+            <div class="step-dot" data-dot="4"></div>
+          </div>
+        </div>
+        <div class="booker-body" id="bookerBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="consultas" id="minhas-consultas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Minhas consultas</span>
+        <h2>Suas consultas agendadas</h2>
+        <p>Acompanhe os horários marcados. Edite os dados ou cancele quando precisar.</p>
+      </div>
+      <div class="apt-list" id="appointmentsList"></div>
+    </div>
+  </section>
+
+  <section class="strip" id="especialidades">
+    <div class="wrap">
+      <div class="strip-head">
+        <span class="eyebrow">Especialidades</span>
+        <p>Toque em uma especialidade para começar o agendamento com ela já selecionada.</p>
+      </div>
+      <div class="strip-row" id="specialtyStrip"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="col">
+        <a href="#top" class="logo">
+          <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="15" cy="15" r="14" stroke="#14907F" stroke-width="1.6"/>
+            <path d="M6 15h4l2-6 3 12 2-9 1.5 3H24" stroke="#1FC2AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          InovaMed
+        </a>
+        <p>João Câmara, RN</p>
+      </div>
+      <div class="col">
+        <p style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal-deep);">Contato</p>
+        <p style="margin-top:8px;">WhatsApp e telefone · contato@inovamed.com.br</p>
+        <div class="social-row">
+          <a class="social-pill" href="#">Instagram</a>
+          <a class="social-pill" href="#">Facebook</a>
+          <a class="social-pill" href="#">Site oficial</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2026 InovaMed Tecnologia em Saúde</p>
+  </div>
+</footer>
+
+<script>
+  const specialties = [
+    { name: "Clínica geral", note: "Consultas presenciais e online" },
+    { name: "Telemedicina", note: "Atendimento 100% online" },
+    { name: "Enfermagem", note: "Procedimentos e curativos" },
+    { name: "Psicologia", note: "Sessões presenciais e online" },
+    { name: "Nutrição", note: "Acompanhamento alimentar" },
+    { name: "Fisioterapia", note: "Sessões de reabilitação" },
+    { name: "Exames laboratoriais", note: "Coleta na clínica" }
+  ];
+
+  const professionals = {
+    "Clínica geral": [
+      { name: "Dra. Camila Alves", note: "CRM 4021 · Presencial e online" },
+      { name: "Dr. Rafael Nunes", note: "CRM 3897 · Presencial" }
+    ],
+    "Telemedicina": [
+      { name: "Dr. Henrique Costa", note: "CRM 5120 · 100% online" }
+    ],
+    "Enfermagem": [
+      { name: "Enf. Patrícia Souza", note: "COREN 8834 · Presencial" }
+    ],
+    "Psicologia": [
+      { name: "Dra. Beatriz Lima", note: "CRP 1902 · Presencial e online" }
+    ],
+    "Nutrição": [
+      { name: "Dr. Marcos Teixeira", note: "CRN 2277 · Presencial e online" }
+    ],
+    "Fisioterapia": [
+      { name: "Dra. Juliana Prado", note: "CREFITO 6610 · Presencial" }
+    ],
+    "Exames laboratoriais": [
+      { name: "Equipe de coleta InovaMed", note: "Presencial · sem espera" }
+    ]
+  };
+
+  const slots = ["Hoje 14:30","Hoje 16:00","Amanhã 09:00","Amanhã 11:30","Qui. 10:00","Qui. 15:00"];
+
+  let step = 1;
+  const state = { specialty: null, professional: null, slot: null, name: "" };
+  const appointments = [];
+  let editingId = null;
+  let pendingCancelId = null;
+
+  const body = document.getElementById('bookerBody');
+  const dots = document.querySelectorAll('.step-dot');
+
+  function updateDots(){
+    dots.forEach(d => {
+      const n = Number(d.dataset.dot);
+      d.classList.toggle('active', n === step);
+      d.classList.toggle('done', n < step);
+    });
+  }
+
+  function editBannerHtml(){
+    if (!editingId) return '';
+    return `<div class="edit-banner"><span>Editando consulta existente</span><button type="button" id="cancelEditBtn">cancelar edição</button></div>`;
+  }
+
+  function attachEditBannerHandler(){
+    const btn = document.getElementById('cancelEditBtn');
+    if (btn) btn.addEventListener('click', () => {
+      editingId = null;
+      state.specialty = null; state.professional = null; state.slot = null; state.name = '';
+      step = 1; render();
+      document.getElementById('minhas-consultas').scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+  }
+
+  function render(){
+    updateDots();
+    if (step === 1){
+      body.innerHTML = `
+        ${editBannerHtml()}
+        <div class="step-label">Etapa 1 de 4</div>
+        <div class="booker-title">Escolha a especialidade</div>
+        <div class="option-grid" id="specialtyOptions"></div>
+        <div class="booker-actions">
+          <span></span>
+          <button class="btn-next" id="nextBtn" disabled>Continuar →</button>
+        </div>`;
+      attachEditBannerHandler();
+      const grid = document.getElementById('specialtyOptions');
+      specialties.forEach(s => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'option-card' + (state.specialty === s.name ? ' selected' : '');
+        el.innerHTML = `<b>${s.name}</b><span>${s.note}</span>`;
+        el.addEventListener('click', () => {
+          state.specialty = s.name;
+          state.professional = null;
+          render();
+        });
+        grid.appendChild(el);
+      });
+      document.getElementById('nextBtn').disabled = !state.specialty;
+      document.getElementById('nextBtn').addEventListener('click', () => { step = 2; render(); });
+    }
+
+    if (step === 2){
+      const list = professionals[state.specialty] || [];
+      body.innerHTML = `
+        ${editBannerHtml()}
+        <div class="step-label">Etapa 2 de 4</div>
+        <div class="booker-title">Escolha o profissional</div>
+        <div class="option-grid" id="proOptions"></div>
+        <div class="booker-actions">
+          <button class="btn-back" id="backBtn">← Voltar</button>
+          <button class="btn-next" id="nextBtn" disabled>Continuar →</button>
+        </div>`;
+      attachEditBannerHandler();
+      const grid = document.getElementById('proOptions');
+      list.forEach(p => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'option-card' + (state.professional === p.name ? ' selected' : '');
+        el.innerHTML = `<b>${p.name}</b><span>${p.note}</span>`;
+        el.addEventListener('click', () => { state.professional = p.name; render(); });
+        grid.appendChild(el);
+      });
+      document.getElementById('nextBtn').disabled = !state.professional;
+      document.getElementById('backBtn').addEventListener('click', () => { step = 1; render(); });
+      document.getElementById('nextBtn').addEventListener('click', () => { step = 3; render(); });
+    }
+
+    if (step === 3){
+      body.innerHTML = `
+        ${editBannerHtml()}
+        <div class="step-label">Etapa 3 de 4</div>
+        <div class="booker-title">Escolha data e horário</div>
+        <div class="slot-grid" id="slotOptions"></div>
+        <div class="booker-actions">
+          <button class="btn-back" id="backBtn">← Voltar</button>
+          <button class="btn-next" id="nextBtn" disabled>Continuar →</button>
+        </div>`;
+      attachEditBannerHandler();
+      const grid = document.getElementById('slotOptions');
+      slots.forEach(s => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'slot-btn' + (state.slot === s ? ' selected' : '');
+        el.textContent = s;
+        el.addEventListener('click', () => { state.slot = s; render(); });
+        grid.appendChild(el);
+      });
+      document.getElementById('nextBtn').disabled = !state.slot;
+      document.getElementById('backBtn').addEventListener('click', () => { step = 2; render(); });
+      document.getElementById('nextBtn').addEventListener('click', () => { step = 4; render(); });
+    }
+
+    if (step === 4){
+      body.innerHTML = `
+        ${editBannerHtml()}
+        <div class="step-label">Etapa 4 de 4</div>
+        <div class="booker-title">Confirme seus dados</div>
+        <div class="summary-box">
+          <div class="summary-row"><b>Especialidade</b><span>${state.specialty}</span></div>
+          <div class="summary-row"><b>Profissional</b><span>${state.professional}</span></div>
+          <div class="summary-row"><b>Horário</b><span>${state.slot}</span></div>
+        </div>
+        <div class="field">
+          <label for="patientName">Nome do paciente</label>
+          <input id="patientName" type="text" placeholder="Seu nome completo" value="${state.name}">
+        </div>
+        <div class="booker-actions">
+          <button class="btn-back" id="backBtn">← Voltar</button>
+          <button class="btn-next" id="nextBtn">${editingId ? 'Salvar alterações →' : 'Confirmar agendamento →'}</button>
+        </div>`;
+      attachEditBannerHandler();
+      const input = document.getElementById('patientName');
+      input.addEventListener('input', (e) => { state.name = e.target.value; });
+      document.getElementById('backBtn').addEventListener('click', () => { step = 3; render(); });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (!state.name.trim()) { input.focus(); return; }
+
+        if (editingId){
+          const apt = appointments.find(a => a.id === editingId);
+          if (apt){
+            apt.specialty = state.specialty;
+            apt.professional = state.professional;
+            apt.slot = state.slot;
+            apt.name = state.name;
+          }
+        } else {
+          appointments.push({
+            id: Date.now(),
+            specialty: state.specialty,
+            professional: state.professional,
+            slot: state.slot,
+            name: state.name
+          });
+        }
+        renderAppointments();
+        step = 5; render();
+      });
+    }
+
+    if (step === 5){
+      const wasEditing = !!editingId;
+      body.innerHTML = `
+        <div class="confirm-screen">
+          <div class="confirm-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>${wasEditing ? 'Consulta atualizada' : 'Consulta agendada'}, ${state.name.split(' ')[0]}!</h3>
+          <p>${state.specialty} com ${state.professional}<br>${state.slot} · confirmação enviada por WhatsApp.</p>
+          <div class="booker-actions" style="justify-content:center; gap:12px;">
+            <button class="btn-restart" id="restartBtn">Agendar outra consulta</button>
+            <button class="btn-next" id="viewListBtn">Ver minhas consultas</button>
+          </div>
+        </div>`;
+      editingId = null;
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        state.specialty = null; state.professional = null; state.slot = null; state.name = '';
+        step = 1; render();
+      });
+      document.getElementById('viewListBtn').addEventListener('click', () => {
+        state.specialty = null; state.professional = null; state.slot = null; state.name = '';
+        step = 1; render();
+        document.getElementById('minhas-consultas').scrollIntoView({ behavior:'smooth', block:'center' });
+      });
+    }
+  }
+
+  function renderAppointments(){
+    const el = document.getElementById('appointmentsList');
+    const navConsultas = document.getElementById('navConsultas');
+    navConsultas.textContent = appointments.length ? `Minhas consultas (${appointments.length})` : 'Minhas consultas';
+
+    if (appointments.length === 0){
+      el.innerHTML = `<div class="apt-empty">Nenhuma consulta agendada ainda. Use o agendamento acima para marcar a primeira.</div>`;
+      return;
+    }
+
+    el.innerHTML = '';
+    appointments.forEach(apt => {
+      const card = document.createElement('div');
+      card.className = 'apt-card';
+
+      if (pendingCancelId === apt.id){
+        card.innerHTML = `
+          <div class="apt-confirm">
+            <span>Cancelar a consulta de <b>${apt.name.split(' ')[0]}</b> (${apt.specialty}, ${apt.slot})?</span>
+          </div>
+          <div class="apt-actions">
+            <button class="apt-btn" data-action="keep">Manter</button>
+            <button class="apt-btn danger solid" data-action="confirm-cancel">Sim, cancelar</button>
+          </div>`;
+        card.querySelector('[data-action="keep"]').addEventListener('click', () => { pendingCancelId = null; renderAppointments(); });
+        card.querySelector('[data-action="confirm-cancel"]').addEventListener('click', () => {
+          const idx = appointments.findIndex(a => a.id === apt.id);
+          if (idx > -1) appointments.splice(idx, 1);
+          pendingCancelId = null;
+          renderAppointments();
+        });
+      } else {
+        card.innerHTML = `
+          <div class="apt-info">
+            <span class="apt-badge">${apt.specialty}</span>
+            <b>${apt.professional}</b>
+            <span>${apt.slot} · Paciente: ${apt.name}</span>
+          </div>
+          <div class="apt-actions">
+            <button class="apt-btn" data-action="edit">Editar</button>
+            <button class="apt-btn danger" data-action="cancel">Cancelar</button>
+          </div>`;
+        card.querySelector('[data-action="edit"]').addEventListener('click', () => {
+          editingId = apt.id;
+          state.specialty = apt.specialty;
+          state.professional = apt.professional;
+          state.slot = apt.slot;
+          state.name = apt.name;
+          step = 1; render();
+          document.getElementById('agendar').scrollIntoView({ behavior:'smooth', block:'center' });
+        });
+        card.querySelector('[data-action="cancel"]').addEventListener('click', () => {
+          pendingCancelId = apt.id;
+          renderAppointments();
+        });
+      }
+      el.appendChild(card);
+    });
+  }
+
+  render();
+  renderAppointments();
+
+  // specialty strip below, scrolls to booker with specialty preselected
+  const stripEl = document.getElementById('specialtyStrip');
+  specialties.forEach(s => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'strip-chip';
+    chip.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>${s.name}`;
+    chip.addEventListener('click', () => {
+      editingId = null;
+      state.specialty = s.name;
+      state.professional = null; state.slot = null; state.name = '';
+      step = 2; render();
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    stripEl.appendChild(chip);
+  });
+</script>
+
+</body>
+</html>
